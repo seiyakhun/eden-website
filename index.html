@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDEN — Sacred Space for Women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --champagne: #F7E7CE;
+  --champagne-light: #FDF4E7;
+  --champagne-dark: #E8C99A;
+  --rose-gold: #C9956B;
+  --rose-gold-light: #E8B49A;
+  --rose-gold-dark: #9B6B4F;
+  --deep: #1A0F0A;
+  --deep2: #2D1B10;
+  --ink: #3D2314;
+  --muted: #7A5C4A;
+  --cream: #FBF5EC;
+  --gold: #D4AF6A;
+  --gold-light: #F0D49A;
+  --shimmer: linear-gradient(135deg, #C9956B 0%, #E8C99A 40%, #D4AF6A 60%, #C9956B 100%);
+  --glass: rgba(249,235,210,0.08);
+  --glass2: rgba(201,149,107,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--deep);
+  color: var(--champagne);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Particle Background */
+#particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+}
+
+/* Pages */
+.page { display: none; min-height: 100vh; position: relative; z-index: 1; }
+.page.active { display: flex; flex-direction: column; }
+
+/* ═══ LANDING PAGE ═══ */
+#page-landing {
+  align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%, #2D1B10 0%, #1A0F0A 60%, #0D0806 100%);
+  text-align: center; padding: 2rem;
+}
+.landing-bg {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(201,149,107,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,175,106,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,149,107,0.08) 0%, transparent 60%);
+}
+.eden-logo { position: relative; z-index: 2; }
+.eden-crest {
+  width: 90px; height: 90px;
+  margin: 0 auto 1.5rem;
+  border: 1.5px solid var(--rose-gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse, rgba(201,149,107,0.2), transparent);
+  animation: crestGlow 4s ease-in-out infinite;
+}
+@keyframes crestGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(201,149,107,0.3), inset 0 0 20px rgba(201,149,107,0.1); }
+  50% { box-shadow: 0 0 40px rgba(201,149,107,0.5), inset 0 0 30px rgba(201,149,107,0.15); }
+}
+.crest-inner {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem; color: var(--rose-gold-light);
+  letter-spacing: 0.05em;
+}
+.eden-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 600;
+  background: var(--shimmer);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 0.4em;
+  line-height: 1;
+}
+.eden-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--champagne-dark);
+  letter-spacing: 0.15em;
+  margin: 0.8rem 0 2.5rem;
+  opacity: 0.85;
+}
+.divider-ornament {
+  display: flex; align-items: center; gap: 1rem;
+  justify-content: center; margin: 1.2rem auto;
+  max-width: 280px;
+}
+.divider-ornament::before, .divider-ornament::after {
+  content: ''; flex: 1;
+  height: 0.5px; background: var(--rose-gold); opacity: 0.5;
+}
+.divider-gem { color: var(--gold); font-size: 0.7rem; opacity: 0.8; }
+
+.btn-group { display: flex; flex-direction: column; gap: 0.75rem; align-items: center; margin-top: 2rem; }
+.btn-primary {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem; letter-spacing: 0.2em;
+  padding: 0.9rem 2.5rem;
+  background: var(--shimmer);
+  color: var(--deep);
+  border: none; cursor: pointer; border-radius: 2px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 8px 30px rgba(201,149,107,0.4); }
+.btn-ghost {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem; letter-spacing: 0.2em;
+  padding: 0.85rem 2.5rem;
+  background: transparent;
+  color: var(--champagne);
+  border: 0.5px solid rgba(201,149,107,0.4); cursor: pointer; border-radius: 2px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.btn-ghost:hover { border-color: var(--rose-gold); color: var(--rose-gold-light); }
+.btn-link {
+  background: none; border: none; color: var(--muted);
+  font-size: 0.78rem; letter-spacing: 0.1em;
+  cursor: pointer; text-decoration: underline;
+  font-family: 'Lato', sans-serif;
+  padding: 0.3rem;
+}
+
+/* ═══ AUTH MODAL ═══ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,6,4,0.85);
+  z-index: 100; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: linear-gradient(160deg, #2D1B10 0%, #1A0F0A 100%);
+  border: 0.5px solid rgba(201,149,107,0.3);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  max-width: 400px; width: 100%;
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; color: var(--muted);
+  font-size: 1.3rem; cursor: pointer; line-height: 1;
+}
+.modal-title {
+  font-family: 'Cinzel', serif; font-size: 1.4rem;
+  text-align: center; margin-bottom: 0.4rem;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.modal-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--muted); text-align: center; font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-label {
+  display: block; font-size: 0.72rem; letter-spacing: 0.15em;
+  color: var(--champagne-dark); margin-bottom: 0.5rem;
+  text-transform: uppercase; font-family: 'Cinzel', serif;
+}
+.form-input {
+  width: 100%; padding: 0.75rem 1rem;
+  background: rgba(201,149,107,0.08);
+  border: 0.5px solid rgba(201,149,107,0.25);
+  border-radius: 2px; color: var(--champagne);
+  font-family: 'Lato', sans-serif; font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-input:focus { outline: none; border-color: var(--rose-gold); }
+.form-input::placeholder { color: var(--muted); }
+.social-divider {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+.social-divider span { color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+.social-divider::before, .social-divider::after {
+  content: ''; flex: 1; height: 0.5px; background: rgba(201,149,107,0.2);
+}
+.btn-social {
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  width: 100%; padding: 0.7rem;
+  background: rgba(201,149,107,0.06);
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 2px; color: var(--champagne);
+  font-size: 0.82rem; cursor: pointer; margin-bottom: 0.6rem;
+  font-family: 'Lato', sans-serif; transition: all 0.2s;
+}
+.btn-social:hover { background: rgba(201,149,107,0.12); border-color: var(--rose-gold); }
+.social-icon { font-size: 1.1rem; }
+
+/* ═══ MAIN APP ═══ */
+#page-app { background: linear-gradient(180deg, #1A0F0A 0%, #0D0806 100%); }
+
+/* Header */
+.app-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(26,15,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid rgba(201,149,107,0.15);
+  padding: 0.9rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-logo {
+  font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 600;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 0.3em;
+}
+.header-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em;
+}
+.header-right { display: flex; align-items: center; gap: 1rem; }
+.user-badge {
+  font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.1em;
+  color: var(--rose-gold-light); padding: 0.3rem 0.8rem;
+  border: 0.5px solid rgba(201,149,107,0.3); border-radius: 2px;
+}
+.btn-logout {
+  background: none; border: none; color: var(--muted);
+  font-size: 0.75rem; cursor: pointer; letter-spacing: 0.05em;
+}
+.btn-logout:hover { color: var(--rose-gold-light); }
+
+/* Nav Rooms */
+.rooms-nav {
+  display: flex; gap: 0.5rem; padding: 1.5rem 2rem 0;
+  overflow-x: auto; border-bottom: 0.5px solid rgba(201,149,107,0.1);
+  scrollbar-width: none;
+}
+.rooms-nav::-webkit-scrollbar { display: none; }
+.room-tab {
+  flex-shrink: 0;
+  font-family: 'Cinzel', serif; font-size: 0.7rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.6rem 1.2rem; cursor: pointer;
+  border: 0.5px solid transparent;
+  border-radius: 2px 2px 0 0;
+  color: var(--muted); background: none;
+  transition: all 0.3s; position: relative;
+}
+.room-tab:hover { color: var(--champagne-dark); }
+.room-tab.active {
+  color: var(--rose-gold-light);
+  border-color: rgba(201,149,107,0.3);
+  border-bottom-color: transparent;
+  background: rgba(201,149,107,0.06);
+}
+.lock-badge {
+  font-size: 0.5rem; margin-left: 0.3rem;
+  color: var(--gold); vertical-align: middle;
+}
+
+/* Room Content */
+.room-content { display: none; padding: 2.5rem 2rem; flex: 1; }
+.room-content.active { display: block; }
+
+/* ═══ LIVING ROOM ═══ */
+.hero-section {
+  text-align: center; padding: 3rem 1rem;
+  max-width: 700px; margin: 0 auto 3rem;
+}
+.hero-pre {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.9rem; color: var(--rose-gold-light); letter-spacing: 0.2em;
+  margin-bottom: 0.8rem;
+}
+.hero-title {
+  font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400; line-height: 1.2;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 1.2rem;
+}
+.hero-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; line-height: 1.8;
+  color: var(--champagne-dark); opacity: 0.85;
+}
+.rooms-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+}
+.room-card {
+  background: linear-gradient(135deg, rgba(45,27,16,0.9) 0%, rgba(26,15,10,0.9) 100%);
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; padding: 2rem 1.5rem;
+  cursor: pointer; transition: all 0.4s;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.room-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,149,107,0.12) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.room-card:hover { border-color: rgba(201,149,107,0.5); transform: translateY(-4px); }
+.room-card:hover::before { opacity: 1; }
+.room-card:hover .room-card-title { -webkit-text-fill-color: var(--rose-gold-light); }
+.room-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.room-card-title {
+  font-family: 'Cinzel', serif; font-size: 1.1rem;
+  font-weight: 400; letter-spacing: 0.2em;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 0.6rem;
+}
+.room-card-desc {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--muted); font-size: 0.92rem; line-height: 1.6;
+}
+.room-card-badge {
+  display: inline-block; margin-top: 1rem;
+  font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.15em;
+  padding: 0.25rem 0.7rem;
+  border: 0.5px solid rgba(201,149,107,0.3);
+  border-radius: 2px; color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ═══ RETREAT ROOM ═══ */
+.section-header {
+  text-align: center; margin-bottom: 2.5rem;
+}
+.section-pre {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.85rem; color: var(--rose-gold-light); letter-spacing: 0.2em;
+}
+.section-title {
+  font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin: 0.5rem 0;
+}
+.section-desc {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--muted); font-size: 1rem;
+}
+.topics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+.topic-card {
+  background: linear-gradient(135deg, rgba(45,27,16,0.8) 0%, rgba(26,15,10,0.8) 100%);
+  border: 0.5px solid rgba(201,149,107,0.18);
+  border-radius: 4px; padding: 1.5rem;
+  cursor: pointer; transition: all 0.3s;
+}
+.topic-card:hover { border-color: rgba(201,149,107,0.45); transform: translateY(-2px); }
+.topic-num {
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.topic-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600;
+  color: var(--champagne); margin-bottom: 0.6rem;
+}
+.topic-desc {
+  font-size: 0.85rem; color: var(--muted); line-height: 1.6;
+}
+.video-placeholder {
+  aspect-ratio: 16/9;
+  background: rgba(201,149,107,0.06);
+  border: 1px dashed rgba(201,149,107,0.25);
+  border-radius: 4px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  margin-top: 0.8rem; gap: 0.5rem;
+}
+.video-placeholder span { font-size: 1.5rem; }
+.video-placeholder p { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; font-family: 'Cinzel', serif; }
+
+/* ═══ REBOOST ROOM ═══ */
+.tools-tabs {
+  display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap;
+}
+.tool-tab {
+  font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em;
+  padding: 0.5rem 1rem; cursor: pointer;
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 2px; color: var(--muted); background: none;
+  transition: all 0.2s; text-transform: uppercase;
+}
+.tool-tab:hover, .tool-tab.active {
+  color: var(--rose-gold-light); border-color: var(--rose-gold);
+  background: rgba(201,149,107,0.08);
+}
+.tool-content { display: none; }
+.tool-content.active { display: block; }
+
+/* Cards Tool */
+.cards-container {
+  perspective: 1000px; margin-bottom: 2rem;
+}
+.card-display {
+  width: 200px; height: 300px; margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #2D1B10, #1A0F0A);
+  border: 1px solid var(--rose-gold);
+  border-radius: 8px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.5s;
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 30px rgba(201,149,107,0.2);
+}
+.card-display::before {
+  content: ''; position: absolute; inset: 4px;
+  border: 0.5px solid rgba(201,149,107,0.3);
+  border-radius: 5px; pointer-events: none;
+}
+.card-glyph { font-size: 2.5rem; margin-bottom: 0.8rem; }
+.card-word {
+  font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: 0.1em;
+  color: var(--rose-gold-light); text-align: center; padding: 0 1rem;
+}
+.card-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 0.4rem; }
+.card-actions { display: flex; gap: 1rem; justify-content: center; }
+
+/* Wheel Tool */
+.wheel-container { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.wheel-wrap { position: relative; width: 280px; height: 280px; }
+#spinWheel { border-radius: 50%; cursor: pointer; transition: transform 0.05s; }
+.wheel-needle {
+  position: absolute; top: -10px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 25px solid var(--rose-gold);
+  filter: drop-shadow(0 0 6px rgba(201,149,107,0.6));
+}
+.wheel-result {
+  font-family: 'Cinzel', serif; font-size: 1.1rem;
+  color: var(--rose-gold-light); text-align: center;
+  min-height: 2rem;
+}
+
+/* Charm Tool */
+.charm-display {
+  background: linear-gradient(135deg, rgba(45,27,16,0.9), rgba(26,15,10,0.9));
+  border: 1px solid rgba(201,149,107,0.3);
+  border-radius: 8px; padding: 2rem; text-align: center;
+  max-width: 500px; margin: 0 auto;
+}
+.charm-title { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1.5rem; }
+.charm-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.charm-item { text-align: center; }
+.charm-item-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.3rem; }
+.charm-item-value {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  color: var(--rose-gold-light); min-height: 1.5rem;
+}
+
+/* Tarot Layout */
+.tarot-board {
+  max-width: 600px; margin: 0 auto;
+}
+.tarot-positions {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;
+}
+.tarot-pos {
+  aspect-ratio: 2/3;
+  background: rgba(201,149,107,0.05);
+  border: 0.5px dashed rgba(201,149,107,0.25);
+  border-radius: 6px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.4rem; cursor: pointer; transition: all 0.3s;
+}
+.tarot-pos:hover { border-color: var(--rose-gold); background: rgba(201,149,107,0.1); }
+.tarot-pos.revealed {
+  border-style: solid; border-color: var(--rose-gold);
+  background: linear-gradient(135deg, rgba(45,27,16,0.9), rgba(26,15,10,0.9));
+}
+.tarot-pos-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--gold); }
+.tarot-pos-word { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: var(--rose-gold-light); }
+.tarot-pos-glyph { font-size: 1.2rem; }
+.tarot-summary {
+  background: rgba(201,149,107,0.06); border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; padding: 1.5rem; text-align: center; display: none;
+}
+.tarot-summary.show { display: block; }
+.tarot-summary p { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--champagne-dark); line-height: 1.8; }
+
+/* ═══ REBIRTH ROOM ═══ */
+.planner-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.planner-tab {
+  font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em;
+  padding: 0.5rem 1rem; cursor: pointer;
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 2px; color: var(--muted); background: none;
+  transition: all 0.2s; text-transform: uppercase;
+}
+.planner-tab:hover, .planner-tab.active { color: var(--rose-gold-light); border-color: var(--rose-gold); background: rgba(201,149,107,0.08); }
+.planner-content { display: none; }
+.planner-content.active { display: block; }
+.vision-board-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; max-width: 700px; margin: 0 auto;
+}
+.vision-cell {
+  aspect-ratio: 1;
+  background: rgba(201,149,107,0.05);
+  border: 0.5px dashed rgba(201,149,107,0.25);
+  border-radius: 4px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; cursor: pointer; transition: all 0.3s; padding: 1rem; text-align: center;
+}
+.vision-cell:hover { border-color: var(--rose-gold); background: rgba(201,149,107,0.1); }
+.vision-cell.filled { border-style: solid; border-color: rgba(201,149,107,0.4); }
+.vision-cell-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--gold); }
+.vision-cell-text { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: var(--champagne); line-height: 1.4; }
+
+.plan-form { max-width: 600px; }
+.plan-section { margin-bottom: 2rem; }
+.plan-section-title {
+  font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.2em;
+  color: var(--gold); margin-bottom: 1rem; text-transform: uppercase;
+}
+.timeline-steps { display: flex; flex-direction: column; gap: 0.8rem; }
+.timeline-step {
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.step-dot {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: 50%; border: 1px solid var(--rose-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 0.6rem;
+  color: var(--rose-gold-light);
+}
+.step-content { flex: 1; }
+.step-label { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.3rem; }
+.step-input {
+  width: 100%; padding: 0.6rem 0.8rem;
+  background: rgba(201,149,107,0.06);
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 2px; color: var(--champagne);
+  font-size: 0.85rem; font-family: 'Lato', sans-serif;
+  resize: vertical;
+}
+.step-input:focus { outline: none; border-color: var(--rose-gold); }
+
+/* ═══ CLUB ROOM ═══ */
+.locked-overlay {
+  text-align: center; padding: 4rem 2rem;
+  max-width: 500px; margin: 0 auto;
+}
+.locked-glyph { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+.locked-title {
+  font-family: 'Cinzel', serif; font-size: 1.5rem;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 0.8rem;
+}
+.locked-desc {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem;
+}
+.pricing-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; max-width: 600px; margin: 2rem auto; }
+.price-card {
+  background: rgba(45,27,16,0.8); border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; padding: 1.5rem 1rem; text-align: center;
+  transition: all 0.3s; cursor: pointer;
+}
+.price-card:hover, .price-card.featured { border-color: var(--rose-gold); background: rgba(201,149,107,0.08); }
+.price-card.featured { border-width: 1px; }
+.price-badge {
+  font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.15em;
+  color: var(--gold); margin-bottom: 0.8rem; display: block;
+}
+.price-amount {
+  font-family: 'Cinzel', serif; font-size: 1.6rem;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.price-period { font-size: 0.7rem; color: var(--muted); }
+.price-features { list-style: none; margin: 1rem 0; text-align: left; }
+.price-features li {
+  font-size: 0.8rem; color: var(--champagne-dark); padding: 0.25rem 0;
+  padding-left: 1rem; position: relative;
+}
+.price-features li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.5rem; top: 0.35rem; }
+
+/* ═══ PRIVATE CONSULT ═══ */
+.consultants-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.consultant-card {
+  background: linear-gradient(135deg, rgba(45,27,16,0.9), rgba(26,15,10,0.9));
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; padding: 1.8rem 1.5rem;
+  transition: all 0.3s; text-align: center;
+}
+.consultant-card:hover { border-color: rgba(201,149,107,0.5); transform: translateY(-3px); }
+.consultant-avatar {
+  width: 70px; height: 70px; margin: 0 auto 1rem;
+  border-radius: 50%; border: 1px solid rgba(201,149,107,0.4);
+  background: linear-gradient(135deg, rgba(201,149,107,0.2), rgba(212,175,106,0.1));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+}
+.consultant-name {
+  font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 0.1em;
+  color: var(--rose-gold-light); margin-bottom: 0.3rem;
+}
+.consultant-specialty {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.8rem; color: var(--gold); margin-bottom: 0.8rem;
+}
+.consultant-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+.consultant-price {
+  font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em;
+  color: var(--champagne-dark);
+}
+.booking-form {
+  max-width: 500px; margin: 2rem auto 0;
+  background: rgba(45,27,16,0.6); border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; padding: 2rem;
+}
+.booking-title { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.2em; color: var(--gold); text-align: center; margin-bottom: 1.5rem; }
+
+/* ═══ SHOP ═══ */
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.product-card {
+  background: linear-gradient(135deg, rgba(45,27,16,0.9), rgba(26,15,10,0.9));
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; overflow: hidden; transition: all 0.3s; cursor: pointer;
+}
+.product-card:hover { border-color: rgba(201,149,107,0.5); transform: translateY(-3px); }
+.product-img {
+  aspect-ratio: 1; background: rgba(201,149,107,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; border-bottom: 0.5px solid rgba(201,149,107,0.1);
+}
+.product-info { padding: 1rem; }
+.product-name {
+  font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.1em;
+  color: var(--champagne); margin-bottom: 0.3rem;
+}
+.product-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.8rem; }
+.product-price {
+  font-family: 'Cinzel', serif; font-size: 0.9rem;
+  background: var(--shimmer); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: linear-gradient(135deg, #2D1B10, #1A0F0A);
+  border: 0.5px solid var(--rose-gold);
+  border-radius: 4px; padding: 1rem 1.5rem;
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--rose-gold-light); font-size: 0.9rem;
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.4s; pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Reboost articles */
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+.article-card {
+  background: rgba(45,27,16,0.7); border: 0.5px solid rgba(201,149,107,0.18);
+  border-radius: 4px; padding: 1.5rem; cursor: pointer; transition: all 0.3s;
+}
+.article-card:hover { border-color: rgba(201,149,107,0.45); transform: translateY(-2px); }
+.article-num { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.5rem; }
+.article-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--champagne); margin-bottom: 0.5rem; }
+.article-preview { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.article-body {
+  display: none; margin-top: 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; color: var(--champagne-dark); line-height: 1.8;
+  border-top: 0.5px solid rgba(201,149,107,0.15); padding-top: 1rem;
+}
+.article-card.open .article-body { display: block; }
+.article-passion {
+  margin-top: 1rem; padding: 1rem;
+  background: rgba(201,149,107,0.06);
+  border-left: 2px solid var(--rose-gold); border-radius: 2px;
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--rose-gold-light); font-size: 1rem;
+}
+
+/* Free limit badge */
+.free-notice {
+  background: rgba(201,149,107,0.06);
+  border: 0.5px solid rgba(201,149,107,0.2);
+  border-radius: 4px; padding: 0.8rem 1.2rem;
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: var(--muted); font-size: 0.85rem;
+  text-align: center; margin-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .app-header { padding: 0.8rem 1rem; }
+  .rooms-nav { padding: 1rem 1rem 0; }
+  .room-content { padding: 1.5rem 1rem; }
+  .vision-board-grid { grid-template-columns: repeat(2, 1fr); }
+  .tarot-positions { grid-template-columns: repeat(3, 1fr); }
+  .charm-items { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div id="particles"></div>
+
+<!-- ═══ LANDING PAGE ═══ -->
+<div id="page-landing" class="page active">
+  <div class="landing-bg"></div>
+  <div class="eden-logo">
+    <div class="eden-crest"><span class="crest-inner">✦</span></div>
+    <h1 class="eden-title">EDEN</h1>
+    <div class="divider-ornament"><span class="divider-gem">◈</span></div>
+    <p class="eden-tagline">Sacred Space for Women Who Rise</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="openModal('login')">เข้าสู่ Eden</button>
+      <button class="btn-ghost" onclick="openModal('register')">สร้างบัญชีใหม่</button>
+      <button class="btn-link" onclick="enterAsGuest()">ทดลองใช้โดยไม่ลงทะเบียน</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AUTH MODAL ═══ -->
+<div id="modal-auth" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 class="modal-title" id="modal-title-text">ยินดีต้อนรับกลับมา</h2>
+    <p class="modal-sub" id="modal-sub-text">เข้าสู่ดินแดนของคุณ</p>
+
+    <button class="btn-social" onclick="socialLogin('Google')">
+      <span class="social-icon">G</span> Continue with Google
+    </button>
+    <button class="btn-social" onclick="socialLogin('Apple')">
+      <span class="social-icon">⌘</span> Continue with Apple
+    </button>
+
+    <div class="social-divider"><span>หรือใช้ Email</span></div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="your@email.com" id="auth-email">
+    </div>
+    <div class="form-group" id="auth-name-group" style="display:none;">
+      <label class="form-label">ชื่อของคุณ</label>
+      <input type="text" class="form-input" placeholder="ชื่อที่ต้องการให้เรียก" id="auth-name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" placeholder="••••••••" id="auth-pass">
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:0.5rem;" onclick="doAuth()" id="auth-btn">เข้าสู่ระบบ</button>
+    <p style="text-align:center;margin-top:1rem;">
+      <button class="btn-link" id="auth-switch-btn" onclick="switchAuthMode()">ยังไม่มีบัญชี? สมัครสมาชิกฟรี</button>
+    </p>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="page-app" class="page">
+  <header class="app-header">
+    <div>
+      <div class="header-logo">EDEN</div>
+      <div class="header-sub">Sacred Space for Women</div>
+    </div>
+    <div class="header-right">
+      <span class="user-badge" id="user-badge">FREE</span>
+      <button class="btn-logout" onclick="logout()">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <nav class="rooms-nav">
+    <button class="room-tab active" onclick="switchRoom('living')">🏡 Living Room</button>
+    <button class="room-tab" onclick="switchRoom('retreat')">🌙 Retreat</button>
+    <button class="room-tab" onclick="switchRoom('reboost')">✨ Reboost</button>
+    <button class="room-tab" onclick="switchRoom('rebirth')">🌿 Rebirth</button>
+    <button class="room-tab" onclick="switchRoom('club')">💎 Club <span class="lock-badge">🔒</span></button>
+    <button class="room-tab" onclick="switchRoom('consult')">🕯 Private Consult</button>
+    <button class="room-tab" onclick="switchRoom('shop')">🛍 Shop</button>
+  </nav>
+
+  <!-- LIVING ROOM -->
+  <div id="room-living" class="room-content active">
+    <div class="hero-section">
+      <p class="hero-pre">Welcome to Your Sacred Space</p>
+      <h2 class="hero-title">EDEN — ดินแดนแห่งการเริ่มต้นใหม่</h2>
+      <p class="hero-body">
+        ที่นี่คือพื้นที่ของคุณ — สตรีผู้เข้มแข็ง อ่อนหวาน และสง่างาม
+        Eden คือชุมชนที่ออกแบบมาเพื่อผู้หญิงทุกบทบาท ทุกวัย ทุกช่วงชีวิต
+      </p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card" onclick="switchRoom('retreat')">
+        <span class="room-icon">🌙</span>
+        <div class="room-card-title">RETREAT</div>
+        <p class="room-card-desc">พื้นที่สงบ ใคร่ครวญ และค้นพบตัวเอง ผ่านบทเรียนที่ออกแบบด้วยใจ</p>
+        <span class="room-card-badge">Free Access</span>
+      </div>
+      <div class="room-card" onclick="switchRoom('reboost')">
+        <span class="room-icon">✨</span>
+        <div class="room-card-title">REBOOST</div>
+        <p class="room-card-desc">เครื่องมือปลุก Mindset และพลังสร้างสรรค์ ให้ทุกวันมีพลังงานใหม่</p>
+        <span class="room-card-badge">Members Only</span>
+      </div>
+      <div class="room-card" onclick="switchRoom('rebirth')">
+        <span class="room-icon">🌿</span>
+        <div class="room-card-title">REBIRTH</div>
+        <p class="room-card-desc">วางแผนชีวิต ครอบครัว การงาน อย่างมีระบบ พร้อม Vision Board</p>
+        <span class="room-card-badge">Members Only</span>
+      </div>
+      <div class="room-card" onclick="switchRoom('club')">
+        <span class="room-icon">💎</span>
+        <div class="room-card-title">CLUB</div>
+        <p class="room-card-desc">ชุมชนพิเศษสำหรับสมาชิก พื้นที่แลกเปลี่ยน เติบโต และสนับสนุนกัน</p>
+        <span class="room-card-badge">Premium</span>
+      </div>
+      <div class="room-card" onclick="switchRoom('consult')">
+        <span class="room-icon">🕯</span>
+        <div class="room-card-title">PRIVATE CONSULT</div>
+        <p class="room-card-desc">สนทนาส่วนตัวกับผู้เชี่ยวชาญ เพื่อการเปลี่ยนแปลงที่แท้จริง</p>
+        <span class="room-card-badge">฿300 / 30 นาที</span>
+      </div>
+      <div class="room-card" onclick="switchRoom('shop')">
+        <span class="room-icon">🛍</span>
+        <div class="room-card-title">EDEN SHOP</div>
+        <p class="room-card-desc">Aura Cards, หินบำบัด, เครื่องประดับ และของที่ระลึกจากเอเดน</p>
+        <span class="room-card-badge">Open to All</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETREAT ROOM -->
+  <div id="room-retreat" class="room-content">
+    <div class="section-header">
+      <p class="section-pre">The Retreat Chamber</p>
+      <h2 class="section-title">RETREAT — ห้องแห่งการฟื้นฟู</h2>
+      <p class="section-desc">เปิดพื้นที่ภายใน ค้นพบตัวเอง ผ่านกระบวนการที่ออกแบบด้วยความรักและความเข้าใจ</p>
+    </div>
+    <div class="topics-grid" id="retreat-topics"></div>
+  </div>
+
+  <!-- REBOOST ROOM -->
+  <div id="room-reboost" class="room-content">
+    <div class="section-header">
+      <p class="section-pre">The Reboost Chamber</p>
+      <h2 class="section-title">REBOOST — ปลุกไฟภายใน</h2>
+      <p class="section-desc">เครื่องมือเปลี่ยน Mindset และสร้างพลังสร้างสรรค์ในทุกวัน</p>
+    </div>
+
+    <div id="reboost-free-notice" class="free-notice" style="display:none;">
+      ✦ ผู้เยี่ยมชมและสมาชิก Free ใช้ได้ 1 ครั้ง — <a href="#" onclick="openModal('register');return false;" style="color:var(--rose-gold-light);">สมัครสมาชิกเพื่อใช้ทุกวัน</a>
+    </div>
+
+    <div class="tools-tabs">
+      <button class="tool-tab active" onclick="switchTool('cards')">🃏 Aura Cards</button>
+      <button class="tool-tab" onclick="switchTool('wheel')">🌀 Wheel of Words</button>
+      <button class="tool-tab" onclick="switchTool('charm')">💫 Daily Charm</button>
+      <button class="tool-tab" onclick="switchTool('tarot')">🔮 Soul Spread</button>
+      <button class="tool-tab" onclick="switchTool('articles')">📖 Mindset Articles</button>
+    </div>
+
+    <!-- Aura Cards -->
+    <div id="tool-cards" class="tool-content active">
+      <div class="cards-container">
+        <div class="card-display" id="auraCard" onclick="drawCard()">
+          <span class="card-glyph" id="cardGlyph">✦</span>
+          <div class="card-word" id="cardWord">แตะเพื่อดึงการ์ด</div>
+          <div class="card-sub" id="cardSub">Aura Card Reading</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-ghost" onclick="drawCard()">🔀 ดึงการ์ดใหม่</button>
+          <button class="btn-ghost" onclick="shuffleAllCards()">✨ สับไพ่ใหม่</button>
+        </div>
+      </div>
+      <div id="card-meaning" style="max-width:400px;margin:1rem auto;text-align:center;"></div>
+    </div>
+
+    <!-- Wheel -->
+    <div id="tool-wheel" class="tool-content">
+      <div class="wheel-container">
+        <div class="wheel-wrap">
+          <canvas id="spinWheel" width="280" height="280"></canvas>
+          <div class="wheel-needle"></div>
+        </div>
+        <div class="wheel-result" id="wheelResult">หมุนวงล้อเพื่อรับพลังงานวันนี้</div>
+        <button class="btn-primary" onclick="spinWheel()">✨ หมุนวงล้อ</button>
+      </div>
+    </div>
+
+    <!-- Daily Charm -->
+    <div id="tool-charm" class="tool-content">
+      <div class="charm-display">
+        <div class="charm-title">✦ DAILY CHARM ORACLE ✦</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:0.9rem;margin-bottom:1.5rem;">
+          รวมพลังจาก Aura Card + Wheel of Words เพื่อค้นหาเครื่องรางประจำวัน
+        </p>
+        <button class="btn-primary" onclick="generateCharm()" style="margin-bottom:1.5rem;">🔮 เปิดเผยเครื่องรางวันนี้</button>
+        <div class="charm-items" id="charmItems">
+          <div class="charm-item"><div class="charm-item-label">พลังการ์ด</div><div class="charm-item-value" id="charmCard">—</div></div>
+          <div class="charm-item"><div class="charm-item-label">พลังวงล้อ</div><div class="charm-item-value" id="charmWheel">—</div></div>
+          <div class="charm-item"><div class="charm-item-label">เครื่องราง</div><div class="charm-item-value" id="charmItem">—</div></div>
+        </div>
+        <div id="charmMessage" style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--champagne-dark);font-size:0.95rem;line-height:1.7;min-height:2rem;margin-top:0.5rem;"></div>
+      </div>
+    </div>
+
+    <!-- Soul Spread Tarot -->
+    <div id="tool-tarot" class="tool-content">
+      <div class="tarot-board">
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);text-align:center;margin-bottom:1.5rem;">แตะแต่ละตำแหน่งเพื่อเปิดเผยข้อความ</p>
+        <div class="tarot-positions" id="tarotPositions"></div>
+        <div style="text-align:center;margin:1.5rem 0;">
+          <button class="btn-primary" onclick="revealTarotSummary()">✦ เปิดเผยบทสรุป</button>
+          <button class="btn-ghost" onclick="resetTarot()" style="margin-left:0.8rem;">↺ เริ่มใหม่</button>
+        </div>
+        <div class="tarot-summary" id="tarotSummary">
+          <p id="tarotSummaryText"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mindset Articles -->
+    <div id="tool-articles" class="tool-content">
+      <div class="articles-grid" id="reboost-articles"></div>
+    </div>
+  </div>
+
+  <!-- REBIRTH ROOM -->
+  <div id="room-rebirth" class="room-content">
+    <div class="section-header">
+      <p class="section-pre">The Rebirth Chamber</p>
+      <h2 class="section-title">REBIRTH — สร้างชีวิตใหม่</h2>
+      <p class="section-desc">วางแผน ลงมือ และสร้างชีวิตที่คุณฝันถึง อย่างมีระบบและมีพลัง</p>
+    </div>
+    <div class="planner-tabs">
+      <button class="planner-tab active" onclick="switchPlanner('vision')">🌟 Vision Board</button>
+      <button class="planner-tab" onclick="switchPlanner('plan')">📋 Life Plan</button>
+      <button class="planner-tab" onclick="switchPlanner('journal')">📓 Journal</button>
+    </div>
+
+    <!-- Vision Board -->
+    <div id="planner-vision" class="planner-content active">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);text-align:center;margin-bottom:1.5rem;">แตะแต่ละช่องเพื่อเพิ่มความฝันของคุณ</p>
+      <div class="vision-board-grid" id="visionBoard"></div>
+    </div>
+
+    <!-- Life Plan -->
+    <div id="planner-plan" class="planner-content">
+      <div class="plan-form">
+        <div class="plan-section">
+          <div class="plan-section-title">✦ Vision → Strategy</div>
+          <div class="timeline-steps" id="planSteps"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journal -->
+    <div id="planner-journal" class="planner-content">
+      <div style="max-width:600px;">
+        <textarea class="step-input" rows="12" placeholder="เขียนความคิด ความรู้สึก ความฝัน ของคุณที่นี่...
+
+วันนี้ฉันรู้สึก...
+สิ่งที่ฉันขอบคุณวันนี้คือ...
+เป้าหมายที่ฉันจะทำให้สำเร็จในสัปดาห์นี้คือ..." style="width:100%;font-size:0.9rem;"></textarea>
+        <div style="margin-top:1rem;display:flex;gap:1rem;">
+          <button class="btn-primary" onclick="saveJournal()">✦ บันทึก</button>
+          <button class="btn-ghost" onclick="clearJournal()">ล้าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUB ROOM -->
+  <div id="room-club" class="room-content">
+    <div class="locked-overlay">
+      <span class="locked-glyph">💎</span>
+      <h2 class="locked-title">EDEN CLUB</h2>
+      <p class="locked-desc">
+        ชุมชนพิเศษสำหรับผู้หญิงที่พร้อมเติบโตไปด้วยกัน
+        แชร์ประสบการณ์ รับแรงบันดาลใจ และสร้างเครือข่ายที่มีความหมาย
+      </p>
+      <div class="pricing-cards">
+        <div class="price-card" onclick="selectPlan('free')">
+          <span class="price-badge">FREE</span>
+          <div class="price-amount">฿0</div>
+          <div class="price-period">ตลอดไป</div>
+          <ul class="price-features">
+            <li>ห้อง Retreat</li>
+            <li>เครื่องมือ 1 ครั้ง/วัน</li>
+          </ul>
+          <button class="btn-ghost" style="width:100%;margin-top:0.5rem;font-size:0.68rem;">เลือก</button>
+        </div>
+        <div class="price-card featured" onclick="selectPlan('monthly')">
+          <span class="price-badge">★ MOST POPULAR</span>
+          <div class="price-amount">฿129</div>
+          <div class="price-period">/ เดือน</div>
+          <ul class="price-features">
+            <li>ทุกห้อง + Club</li>
+            <li>เครื่องมือไม่จำกัด</li>
+            <li>บทความทั้งหมด</li>
+          </ul>
+          <button class="btn-primary" style="width:100%;margin-top:0.5rem;font-size:0.68rem;">สมัครเลย</button>
+        </div>
+        <div class="price-card" onclick="selectPlan('yearly')">
+          <span class="price-badge">BEST VALUE</span>
+          <div class="price-amount">฿999</div>
+          <div class="price-period">/ ปี (ประหยัด 55%)</div>
+          <ul class="price-features">
+            <li>ทุกสิทธิ์รายเดือน</li>
+            <li>Early access features</li>
+            <li>Private community</li>
+          </ul>
+          <button class="btn-ghost" style="width:100%;margin-top:0.5rem;font-size:0.68rem;">เลือก</button>
+        </div>
+        <div class="price-card" onclick="selectPlan('lifetime')">
+          <span class="price-badge">LIFETIME</span>
+          <div class="price-amount">฿4,999</div>
+          <div class="price-period">ครั้งเดียว ตลอดชีพ</div>
+          <ul class="price-features">
+            <li>ทุกสิทธิ์ ตลอดไป</li>
+            <li>VIP Badge</li>
+            <li>Lifetime updates</li>
+          </ul>
+          <button class="btn-ghost" style="width:100%;margin-top:0.5rem;font-size:0.68rem;">เลือก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVATE CONSULT -->
+  <div id="room-consult" class="room-content">
+    <div class="section-header">
+      <p class="section-pre">The Sacred Chamber</p>
+      <h2 class="section-title">PRIVATE CONSULT</h2>
+      <p class="section-desc">สนทนาส่วนตัว 30 นาที กับผู้เชี่ยวชาญที่พร้อมรับฟังและชี้นำอย่างอบอุ่น</p>
+    </div>
+    <div class="consultants-grid" id="consultantsGrid"></div>
+    <div class="booking-form">
+      <div class="booking-title">✦ จองคิวสนทนา — ฿300 / 30 นาที ✦</div>
+      <div class="form-group">
+        <label class="form-label">เลือกที่ปรึกษา</label>
+        <select class="form-input" id="selectConsultant">
+          <option value="">— กรุณาเลือก —</option>
+          <option>Luna — Retreat & Inner Healing</option>
+          <option>Stella — Reboost & Creative Mindset</option>
+          <option>Aria — Rebirth & Life Strategy</option>
+          <option>Nova — Family & Relationship</option>
+          <option>Sage — Career & Business</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">วันที่ต้องการ</label>
+        <input type="date" class="form-input" id="bookDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label">เวลา</label>
+        <select class="form-input" id="bookTime">
+          <option>09:00 – 09:30</option><option>10:00 – 10:30</option>
+          <option>11:00 – 11:30</option><option>13:00 – 13:30</option>
+          <option>14:00 – 14:30</option><option>15:00 – 15:30</option>
+          <option>19:00 – 19:30</option><option>20:00 – 20:30</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">สิ่งที่ต้องการปรึกษา (สั้นๆ)</label>
+        <textarea class="step-input" rows="3" placeholder="เช่น ต้องการคำแนะนำเรื่องการวางแผนชีวิตใหม่หลังเลิกงาน..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="bookConsult()">✦ จองคิว ฿300</button>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <div id="room-shop" class="room-content">
+    <div class="section-header">
+      <p class="section-pre">The EDEN Emporium</p>
+      <h2 class="section-title">EDEN SHOP</h2>
+      <p class="section-desc">สิ่งของที่คัดสรรมาเพื่อเสริมพลังและความงามของคุณ</p>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ══ DATA ══
+const AURA_CARDS = [
+  {word:"ความกล้า",glyph:"🦁",sub:"Courage rises within you",meaning:"วันนี้คุณมีพลังที่จะก้าวข้ามความกลัว"},
+  {word:"ความอ่อนโยน",glyph:"🌸",sub:"Gentleness is your strength",meaning:"ความนุ่มนวลคือพลังที่ยิ่งใหญ่"},
+  {word:"ปัญญา",glyph:"🦉",sub:"Ancient wisdom guides you",meaning:"ฟังเสียงภายในของคุณ มันรู้คำตอบ"},
+  {word:"การเยียวยา",glyph:"💧",sub:"You are the healer",meaning:"วันนี้เน้นการดูแลตัวเองก่อน"},
+  {word:"ความอุดมสมบูรณ์",glyph:"🌿",sub:"Abundance flows to you",meaning:"ความสำเร็จกำลังเดินทางมาหาคุณ"},
+  {word:"การเปลี่ยนแปลง",glyph:"🦋",sub:"Transform beautifully",meaning:"การเปลี่ยนแปลงนี้คือของขวัญ"},
+  {word:"ความรัก",glyph:"💗",sub:"Love is your nature",meaning:"เริ่มต้นจากความรักในตัวเอง"},
+  {word:"ความสงบ",glyph:"🕊",sub:"Peace lives in you",meaning:"หยุดพักและหายใจ — ทุกอย่างจะดี"},
+  {word:"แสงสว่าง",glyph:"✨",sub:"You are the light",meaning:"คุณคือแรงบันดาลใจของคนรอบข้าง"},
+  {word:"ความมุ่งมั่น",glyph:"🏔",sub:"Mountain-like resilience",meaning:"ไม่มีอุปสรรคใดหยุดคุณได้"},
+  {word:"ความลึกลับ",glyph:"🌙",sub:"Mystery is your power",meaning:"ไม่ต้องเปิดเผยทุกอย่าง — มีเสน่ห์"},
+  {word:"ความสร้างสรรค์",glyph:"🎨",sub:"Create your reality",meaning:"วันนี้เหมาะกับการสร้างสิ่งใหม่"},
+  {word:"ความอิสระ",glyph:"🦅",sub:"Free your spirit",meaning:"ถึงเวลาปลดปล่อยสิ่งที่ขัดขวางคุณ"},
+  {word:"ความไว้วางใจ",glyph:"🌺",sub:"Trust the journey",meaning:"เชื่อมั่นในกระบวนการของชีวิต"},
+  {word:"พลังงาน",glyph:"⚡",sub:"Electrifying energy",meaning:"วันนี้พลังสูง — ลงมือทำเลย"},
+  {word:"ความสมดุล",glyph:"⚖",sub:"Balance in all things",meaning:"ตรวจสอบทุกด้านของชีวิต"},
+  {word:"ความกตัญญู",glyph:"🙏",sub:"Gratitude multiplies blessings",meaning:"นับพรที่มีอยู่ก่อนขอสิ่งใหม่"},
+  {word:"ความกล้าหาญ",glyph:"⚔",sub:"Warrior spirit awakens",meaning:"ถึงเวลายืนหยัดในสิ่งที่เชื่อ"},
+  {word:"ความฝัน",glyph:"🌠",sub:"Dreams become real",meaning:"ฝันนั้นเป็นไปได้ — เริ่มต้นวันนี้"},
+  {word:"ความเมตตา",glyph:"💝",sub:"Compassion heals all",meaning:"มอบความเมตตาให้ตัวเองด้วย"},
+  {word:"ความลึก",glyph:"🌊",sub:"Dive into your depths",meaning:"สำรวจความลึกของตัวเอง"},
+  {word:"ความบริสุทธิ์",glyph:"🤍",sub:"Pure intentions manifest",meaning:"ความตั้งใจจริงนำไปสู่ผลลัพธ์จริง"},
+  {word:"ความแข็งแกร่ง",glyph:"💪",sub:"Strength beyond measure",meaning:"คุณแข็งแกร่งกว่าที่คิด"},
+  {word:"ความงาม",glyph:"🌹",sub:"Beauty radiates from within",meaning:"ความงามของคุณไม่ต้องการการยืนยัน"},
+  {word:"ความอดทน",glyph:"🌱",sub:"Patient growth bears fruit",meaning:"เวลาที่เหมาะสมจะมาถึง"},
+  {word:"ความเชื่อมั่น",glyph:"👑",sub:"Own your sovereignty",meaning:"คุณคือราชินีแห่งชีวิตตัวเอง"},
+  {word:"การให้อภัย",glyph:"🌤",sub:"Forgiveness sets you free",meaning:"ปล่อยวางเพื่อให้ตัวเองเป็นอิสระ"},
+  {word:"ความอ่อนไหว",glyph:"🎵",sub:"Feel deeply, live fully",meaning:"ความรู้สึกลึกซึ้งคือพรพิเศษ"},
+  {word:"พลังแห่งดิน",glyph:"🌍",sub:"Grounded and rooted",meaning:"เชื่อมต่อกับตัวเองและโลก"},
+  {word:"ไฟแห่งชีวิต",glyph:"🔥",sub:"Your inner fire burns bright",meaning:"วันนี้ปล่อยให้ความหลงใหลนำทาง"},
+  {word:"ลมแห่งการเปลี่ยน",glyph:"🌬",sub:"Change blows in your favor",meaning:"รับการเปลี่ยนแปลงด้วยใจเปิด"},
+  {word:"น้ำแห่งอารมณ์",glyph:"💧",sub:"Flow with your emotions",meaning:"อนุญาตให้ตัวเองรู้สึก"},
+  {word:"แสงจันทร์",glyph:"🌕",sub:"Lunar intuition guides",meaning:"เชื่อสัญชาตญาณของคุณ"},
+  {word:"รุ่งอรุณ",glyph:"🌅",sub:"New beginnings await",meaning:"ทุกวันคือโอกาสใหม่"},
+  {word:"ดวงดาว",glyph:"⭐",sub:"You are starlight",meaning:"คุณส่องแสงแม้ในความมืด"},
+  {word:"คริสตัล",glyph:"💎",sub:"Clear as crystal",meaning:"ความชัดเจนกำลังมาหาคุณ"},
+  {word:"กุหลาบ",glyph:"🌷",sub:"Bloom despite the thorns",meaning:"เบ่งบานได้แม้มีอุปสรรค"},
+  {word:"ผีเสื้อ",glyph:"🦋",sub:"Metamorphosis complete",meaning:"คุณได้เปลี่ยนแปลงมากกว่าที่รู้"},
+  {word:"นกฟีนิกซ์",glyph:"🔥",sub:"Rise from ashes",meaning:"จากเถ้ากลายเป็นแสง"},
+  {word:"ยูนิคอร์น",glyph:"🦄",sub:"Rare and magical",meaning:"คุณพิเศษและหายากในแบบของตัวเอง"},
+  {word:"มังกรหญิง",glyph:"🐉",sub:"Fierce and wise",meaning:"ความดุดันและปัญญาอยู่ในตัวเดียว"},
+  {word:"นางฟ้า",glyph:"🧚",sub:"Wings ready to fly",meaning:"ถึงเวลาบินสู่ฝันที่สูงกว่า"},
+  {word:"แม่มด",glyph:"🔮",sub:"Magic flows through you",meaning:"ใช้พลังภายในสร้างชีวิตที่ต้องการ"},
+  {word:"นักรบ",glyph:"⚔",sub:"Battle-tested and strong",meaning:"การต่อสู้ทำให้คุณแข็งแกร่ง"},
+  {word:"ราชินี",glyph:"👑",sub:"Born to reign",meaning:"ปกครองชีวิตของตัวเองด้วยสง่างาม"},
+  {word:"นักเดินทาง",glyph:"🌏",sub:"Explore your inner world",meaning:"การเดินทางที่สำคัญที่สุดอยู่ภายใน"},
+  {word:"ศิลปิน",glyph:"🎭",sub:"Life is your canvas",meaning:"ชีวิตคือผืนผ้าใบที่คุณวาดเอง"},
+  {word:"ผู้รักษา",glyph:"🌿",sub:"Healing hands and heart",meaning:"พลังการเยียวยาอยู่ในมือคุณ"},
+  {word:"ผู้นำ",glyph:"🌟",sub:"Lead with heart",meaning:"นำด้วยหัวใจ ไม่ใช่แค่ความรู้"},
+  {word:"ผู้เฝ้าดู",glyph:"👁",sub:"See beyond the surface",meaning:"มองเห็นสิ่งที่ลึกกว่าที่ตาเห็น"},
+  // padding to 100
+  ...Array.from({length:50},(_,i)=>({
+    word:["ปีติ","ศรัทธา","ความหวัง","วิสัยทัศน์","สติ","ความใส่ใจ","ความโปร่งใส","ความกล้าพูด","พลังใจ","ความสุข","สัญชาตญาณ","ความลึกใจ","ชัยชนะ","ความเปิดใจ","ความซื่อสัตย์","พลังแห่งรัก","ความตั้งใจ","ความสำเร็จ","ความเชื่อมั่น","ความรับผิดชอบ","ความยืดหยุ่น","ความรู้สึกดี","ความชัดเจน","ความเข้าใจ","ความกรุณา","ความเสียสละ","ความพอเพียง","ความพึงพอใจ","ความร่าเริง","ความนอบน้อม","ความซาบซึ้ง","ความตื่นเต้น","ความหลงใหล","ความเพียร","ความมั่นคง","ความเป็นผู้ใหญ่","ความเป็นแม่","ความเป็นเพื่อน","ความเป็นครู","ความเป็นนักสร้าง","ความเป็นผู้รับ","ความเป็นผู้ให้","ความเป็นผู้ฟัง","ความเป็นผู้พูด","ความเป็นผู้นำ","ความเป็นผู้ตาม","ความเป็นผู้เรียน","ความเป็นผู้สอน","ความเป็นผู้สร้าง","ความเป็นผู้ฝัน"][i],
+    glyph:["🌺","🌟","💫","🌈","🍃","💗","🌙","☀","🌊","⚡","🦋","🌸","🎯","🌷","💎","🔥","🌿","✨","👑","🌅","🎵","💧","🌹","🌻","🎨","🎭","🌴","🌾","🍀","🌺","💐","🌸","🌼","🌻","🌞","🌝","🌛","🌜","⭐","🌠","💥","🔮","🪄","🧿","🪬","🔑","🗝","🌀","💫","✦"][i],
+    sub:"Your sacred message awaits",
+    meaning:"ฟังเสียงของหัวใจ มันบอกความจริงเสมอ"
+  }))
+];
+
+const WHEEL_WORDS = [
+  "กล้า","รัก","ฝัน","แสง","สร้าง","ปล่อย","เติบโต","เชื่อ","เริ่ม","ให้","รับ","เปิด","ลึก","บิน","ร้อง","เต้น","วาด","เขียน","สร้าง","ฝัน",
+  "ชนะ","ยืน","ก้าว","หยุด","สูด","หายใจ","ฟัง","พูด","ร้องไห้","หัวเราะ","ดูแล","เยียวยา","เปลี่ยน","ยอมรับ","ปล่อยวาง","ถือ","จับ","สัมผัส",
+  "รู้สึก","ระวัง","ระมัดระวัง","ระเบิด","พุ่ง","วิ่ง","เดิน","นั่ง","นอน","ลุก","ตื่น","หลับ","ฝัน","ตื่น","เริ่ม","จบ","เริ่มใหม่","ลอง","ทำ",
+  "สร้าง","ทลาย","ผ่าน","เอาชนะ","ยอมแพ้","สู้","ยอม","ตอบรับ","ปฏิเสธ","เลือก","ตัดสิน","ถาม","ตอบ","หา","พบ","แสวง","ค้น","ได้","มอบ","รับ",
+  ...["แรงบันดาลใจ","พลังงาน","ความสุข","ความสงบ","ความแข็งแกร่ง","ความงาม","ปัญญา","ความรัก","ความหวัง","ศรัทธา","ความกล้า","ความฝัน"]
+];
+
+const CHARM_JEWELRY = ["Rose Quartz สร้อย","Amethyst แหวน","Tiger Eye กำไล","Citrine ต่างหู","Black Tourmaline จี้","Moonstone แหวน","Lapis Lazuli กำไล","Clear Quartz สร้อย","Obsidian จี้","Malachite ต่างหู","Carnelian กำไล","Aquamarine สร้อย"];
+const CHARM_CRYSTALS = ["Rose Quartz","Amethyst","Citrine","Selenite","Obsidian","Tiger Eye","Moonstone","Lapis Lazuli","Clear Quartz","Malachite","Carnelian","Aquamarine","Fluorite","Labradorite","Pyrite","Black Tourmaline","Amazonite","Howlite","Rhodonite","Prehnite"];
+
+const TAROT_POSITIONS = [
+  {label:"การงาน",pos:"top-left"},
+  {label:"การเงิน",pos:"top-mid"},
+  {label:"ความรัก",pos:"top-right"},
+  {label:"โชคลาภ",pos:"mid-left"},
+  {label:"อุปสรรค",pos:"center"},
+  {label:"คำแนะนำ",pos:"mid-right"},
+  {label:"พลังงาน",pos:"bot-left"},
+  {label:"ผู้คน",pos:"bot-mid"},
+  {label:"บทสรุป",pos:"bot-right"}
+];
+
+const RETREAT_TOPICS = [
+  {title:"ยอมรับตัวเองอย่างไม่มีเงื่อนไข",desc:"เริ่มต้นการเดินทางด้วยการมองตัวเองด้วยความเมตตา ไม่ตัดสิน และเปิดรับ"},
+  {title:"อารมณ์ที่ซ่อนอยู่ใต้พื้นผิว",desc:"เรียนรู้ที่จะอยู่กับความรู้สึกยากๆ และเปลี่ยนมันเป็นพลังงาน"},
+  {title:"ขอบเขตที่มาจากความรัก",desc:"วางขอบเขตชีวิตโดยไม่รู้สึกผิด เพราะความรักเริ่มที่ตัวเอง"},
+  {title:"เสียงวิจารณ์ในหัวสมอง",desc:"รู้จักเสียง Inner Critic และเปลี่ยนมันเป็นเสียงที่สนับสนุนคุณ"},
+  {title:"ความสัมพันธ์ที่ดูดพลัง",desc:"สังเกตและปรับความสัมพันธ์ที่ไม่เท่ากัน ด้วยความเข้าใจและปัญญา"},
+  {title:"ผู้หญิงกับบทบาทที่ต้องแบก",desc:"สำรวจบทบาทต่างๆ ในชีวิต และเลือกสิ่งที่ใช่สำหรับคุณจริงๆ"},
+  {title:"พลังของการอยู่กับปัจจุบัน",desc:"ฝึก Mindfulness ในแบบที่เข้ากับชีวิตจริง ไม่ต้องนั่งสมาธิชั่วโมงก็ได้"},
+  {title:"ความโศกเศร้าที่ยังค้างอยู่",desc:"รับรู้และผ่านพ้นความเจ็บปวด ด้วยกระบวนการที่ปลอดภัยและงดงาม"},
+  {title:"รากฐานของความมั่นใจ",desc:"สร้างความมั่นใจที่ไม่ขึ้นกับการยืนยันจากคนอื่น"},
+  {title:"เริ่มต้นใหม่ทุกวัน",desc:"เรียนรู้พิธีกรรมเล็กๆ ที่ช่วยรีเซ็ตพลังงานและเริ่มใหม่ได้ทุกเช้า"}
+];
+
+const REBOOST_ARTICLES = [
+  {title:"เปลี่ยนความกลัวให้เป็นเชื้อเพลิง",preview:"ความกลัวไม่ได้มีไว้ให้หนี มีไว้เพื่อให้คุณโตขึ้น",body:"ทุกครั้งที่คุณรู้สึกกลัว นั่นคือสัญญาณว่าคุณกำลังจะก้าวออกจาก Comfort Zone ซึ่งนั่นคือที่ที่ชีวิตจริงเริ่มต้น ลองมองความกลัวเป็นเข็มทิศ — มันชี้ให้เห็นว่าอะไรสำคัญกับคุณจริงๆ\n\nเมื่อคุณรู้สึกกลัว ให้ถามตัวเองว่า 'ถ้าฉันไม่กลัว ฉันจะทำอะไร?' แล้วทำสิ่งนั้น",passion:"วันนี้ฉันจะทำสิ่งหนึ่งที่กลัวมาตลอด ไม่ว่าจะเล็กหรือใหญ่ — เพราะฉันเชื่อในตัวเองมากกว่าความกลัวของตัวเอง ✦"},
+  {title:"ศิลปะของการรู้ว่าตัวเองต้องการอะไร",preview:"สิ่งที่ยากที่สุดในโลกคือการรู้ว่าตัวเองต้องการอะไรจริงๆ",body:"เราถูกสอนให้ตอบสนองความต้องการของคนอื่นมาตลอด จนบางครั้งลืมถามตัวเองว่า 'ฉันต้องการอะไร?' การรู้จักตัวเองคือพื้นฐานของทุกอย่าง ทั้งความสัมพันธ์ การงาน และความสุข\n\nเริ่มต้นด้วยการนั่งเงียบๆ 5 นาทีแล้วถามตัวเอง: ตอนนี้ฉันรู้สึกอย่างไร? ฉันต้องการอะไรตอนนี้?",passion:"ฉันขอสัญญากับตัวเองว่าจะฟังเสียงของหัวใจตัวเองก่อนเสียงของคนอื่นเสมอ ✦"},
+  {title:"Creative Block: เมื่อความคิดสร้างสรรค์หายไป",preview:"ทุกคนมีช่วงที่รู้สึกว่าความคิดสร้างสรรค์หมดไป แต่มันไม่เคยหายจริงๆ",body:"ความคิดสร้างสรรค์ไม่ได้หาย มันแค่ซ่อนอยู่ใต้ความเครียด ความกังวล และการตัดสินตัวเอง วิธีปลุกมันขึ้นมาคือหยุดพยายามเป็นแบบที่ควรจะเป็น แล้วกลับมาเป็นแบบที่คุณชอบ\n\nลองทำสิ่งที่ไม่เกี่ยวกับงาน เช่น วาดรูป ทำอาหาร เต้น หรือเดินเล่น มักจะทำให้ไอเดียใหม่โผล่มาเอง",passion:"ฉันเป็นผู้สร้าง ความคิดสร้างสรรค์อยู่ในทุกเซลล์ของฉัน และวันนี้ฉันจะปล่อยมันออกมา ✦"},
+  {title:"จาก Victim ไป Victor",preview:"การเปลี่ยนจากผู้ถูกกระทำมาเป็นผู้สร้างชีวิตของตัวเอง",body:"ทุกคนเคยผ่านประสบการณ์ที่ทำให้รู้สึกว่าตัวเองไม่มีอำนาจ แต่ความแตกต่างระหว่างคนที่เติบโตและไม่เติบโต คือการตัดสินใจว่าจะให้ประสบการณ์นั้นนิยามตัวเองหรือเป็นแค่ส่วนหนึ่งของเรื่องราว\n\nคุณไม่ได้เลือกสิ่งที่เกิดขึ้นกับคุณ แต่คุณเลือกได้ว่าจะทำอะไรกับมัน",passion:"ชีวิตของฉันเป็นเรื่องราวที่ฉันเขียนเอง ไม่มีใครมีอำนาจเปลี่ยนแปลงตัวฉันได้นอกจากฉันเอง ✦"},
+  {title:"พลังของ No: เมื่อการปฏิเสธคือความรัก",preview:"การบอก No ไม่ใช่ความเห็นแก่ตัว — มันคือการเคารพตัวเอง",body:"ผู้หญิงหลายคนถูกสอนว่าการช่วยเหลือและการตอบรับทุกอย่างคือความดี แต่เมื่อเราบอก Yes กับทุกอย่าง เราเหลือพลังงานให้สิ่งที่สำคัญจริงๆ น้อยมาก\n\nการบอก No อย่างมีความรัก คือ 'ฉันให้ความสำคัญกับความสัมพันธ์ของเรามากพอที่จะซื่อสัตย์'",passion:"ฉันมีสิทธิ์ที่จะบอก No ด้วยความรัก และ Yes ด้วยความเต็มใจ นั่นคือขอบเขตที่มาจากหัวใจ ✦"},
+  {title:"เขียนเพื่อรักษา: Journal Therapy",preview:"ปากกาและกระดาษมีพลังการเยียวยาที่ลึกซึ้ง",body:"การเขียนทำให้ความคิดที่วนเวียนในหัวกลายเป็นสิ่งที่มองเห็นและจัดการได้ มันช่วยให้เราเข้าใจตัวเองลึกขึ้น และมักค้นพบความจริงที่ไม่รู้ว่าตัวเองรู้\n\nลองเขียนทุกเช้า 10 นาที โดยไม่หยุดมือ ไม่ต้องคิด ไม่ต้องถูก เขียนแค่ทุกอย่างที่ผ่านมาในหัว",passion:"ฉันจะเขียนเรื่องราวของตัวเองทุกวัน เพราะนั่นคือการรับรู้และยืนยันการมีอยู่ของฉัน ✦"},
+  {title:"ความสำเร็จที่นิยามโดยตัวเอง",preview:"หยุดใช้ Standard ของคนอื่นมาวัดชีวิตของตัวเอง",body:"สังคมให้คำนิยามความสำเร็จที่ชัดเจน: งานดี เงินมาก แต่งงาน บ้านหลังใหญ่ แต่นั่นคือความสำเร็จของใคร? ถ้าคุณมีทุกอย่างตามนั้นแต่ไม่มีความสุข — มันคือความสำเร็จจริงๆ ไหม?\n\nสร้างนิยามความสำเร็จของตัวเอง ที่มาจากค่านิยมและความฝันที่แท้จริง",passion:"ความสำเร็จของฉันวัดด้วยความสุข ความสงบ และการที่ฉันได้เป็นตัวเอง ✦"},
+  {title:"ขึ้นสูงสุด: มองชีวิตแบบ Macro",preview:"ออกจากรายละเอียดเล็กๆ มามองภาพรวมของชีวิต",body:"เมื่อเราจมอยู่กับปัญหาของวันนี้ บางครั้งลืมมองว่าชีวิตกำลังเดินไปทางไหน ลองถามตัวเองว่า 10 ปีข้างหน้า ปัญหานี้จะยังสำคัญอยู่ไหม? และ 10 ปีข้างหน้า คุณอยากจำวันนี้อย่างไร?\n\nการมองภาพใหญ่ช่วยให้เราตัดสินใจจากค่านิยาม ไม่ใช่จากอารมณ์ชั่วคราว",passion:"ฉันเป็นนักสร้างวิสัยทัศน์ มองชีวิตเป็นภาพรวม และเดินทีละก้าวด้วยความมั่นใจ ✦"},
+  {title:"ความอ่อนแอที่เป็นพลัง: The Art of Vulnerability",preview:"ความอ่อนแอไม่ใช่จุดอ่อน — มันคือความกล้าหาญที่สุด",body:"การแสดงความรู้สึก การขอความช่วยเหลือ การยอมรับว่าตัวเองไม่รู้ — สิ่งเหล่านี้ต้องใช้ความกล้ามากกว่าการแสร้งทำเป็นแข็งแกร่งเสมอ ความสัมพันธ์ที่ลึกที่สุดสร้างขึ้นจากความจริงใจ ไม่ใช่ความสมบูรณ์แบบ",passion:"ฉันกล้าเป็นตัวเองอย่างแท้จริง ทั้งในความสมบูรณ์และความไม่สมบูรณ์แบบ — นั่นคือพลังของฉัน ✦"},
+  {title:"ปิดประตูเก่า เปิดประตูใหม่",preview:"การปล่อยวางคือพิธีกรรมที่สวยงามที่สุด",body:"บางครั้งสิ่งที่ขัดขวางไม่ให้เราก้าวหน้า คือประตูเก่าที่ยังเปิดทิ้งไว้ ความสัมพันธ์ที่สิ้นสุดแล้ว อัตลักษณ์เก่าที่ไม่ใช่เราอีกต่อไป ความเชื่อที่รับมาจากคนอื่น\n\nปิดประตูเก่าด้วยความกตัญญู ไม่ใช่ความเกลียดชัง แล้วเดินเข้าประตูใหม่ที่รอคุณอยู่",passion:"ฉันปล่อยวางทุกอย่างที่ไม่ใช่ฉันอีกต่อไป ด้วยความรักและกตัญญู แล้วก้าวสู่บทใหม่ด้วยหัวใจที่เต็ม ✦"}
+];
+
+const CONSULTANTS = [
+  {name:"Luna",specialty:"Retreat & Inner Healing",emoji:"🌙",desc:"ผู้เชี่ยวชาญด้านการรับรู้ตัวเอง การเยียวยาบาดแผลทางอารมณ์ และการสร้างพื้นที่ปลอดภัยภายในจิตใจ Luna จะอยู่เคียงข้างคุณอย่างอบอุ่นเหมือนเพื่อนที่เข้าใจ"},
+  {name:"Stella",specialty:"Reboost & Creative Mindset",emoji:"⭐",desc:"นักปลุกพลังความคิดสร้างสรรค์และ Mindset Transformation มีความเชี่ยวชาญในการช่วยให้คุณค้นพบ Passion และทิศทางของชีวิตใหม่"},
+  {name:"Aria",specialty:"Rebirth & Life Strategy",emoji:"🌿",desc:"นักวางแผนชีวิตเชิงกลยุทธ์ ช่วยออกแบบ Roadmap ชีวิตที่มีทิศทาง ทั้งการงาน ครอบครัว และการเงิน"},
+  {name:"Nova",specialty:"Family & Relationship",emoji:"💗",desc:"ผู้เชี่ยวชาญด้านความสัมพันธ์และการสื่อสาร เหมาะสำหรับแม่เลี้ยงเดี่ยว คู่รัก และผู้ที่ต้องการสร้างความสัมพันธ์ที่สุขภาพดี"},
+  {name:"Sage",specialty:"Career & Business Growth",emoji:"🔮",desc:"Mentor ด้านการงานและธุรกิจ ช่วยให้คุณค้นพบจุดแข็ง วางแผนอาชีพ และสร้างธุรกิจที่ตรงกับค่านิยมของตัวเอง"}
+];
+
+const SHOP_PRODUCTS = [
+  {name:"Aura Card Deck",emoji:"🃏",desc:"การ์ดออราคุลลับ 100 ใบ พร้อมคู่มือการอ่าน ออกแบบพิเศษโดย EDEN",price:"฿890"},
+  {name:"Rose Quartz Set",emoji:"💎",desc:"ชุดหิน Rose Quartz ศิลาแห่งความรัก พร้อมกำไลและจี้ คัดสรรคุณภาพ",price:"฿650"},
+  {name:"Crystal Bracelet",emoji:"✨",desc:"กำไลหินตามวันเกิดและธาตุ ผสมหินที่สมดุลพลังงาน",price:"฿390"},
+  {name:"Soul Journal",emoji:"📓",desc:"สมุดบันทึกจากหนัง Premium พร้อม Prompt สำหรับการ Journaling",price:"฿490"},
+  {name:"Amethyst Necklace",emoji:"🔮",desc:"สร้อยคอ Amethyst ศิลาแห่งสัญชาตญาณ ช่วยเพิ่มปัญญาและความสงบ",price:"฿750"},
+  {name:"Healing Stone Kit",emoji:"🌿",desc:"ชุดหินบำบัด 7 ชิ้น ตามจักระ พร้อมคู่มือการใช้งาน",price:"฿1,290"},
+  {name:"Moonstone Ring",emoji:"🌙",desc:"แหวน Moonstone ศิลาแห่งผู้หญิง เสริมสัญชาตญาณและพลังงานจันทร์",price:"฿580"},
+  {name:"Vision Board Kit",emoji:"🌟",desc:"ชุด DIY Vision Board พร้อม Stickers, การ์ด Affirmation และ Journal",price:"฿390"}
+];
+
+const PLAN_STEPS = [
+  {label:"🌟 BIG DREAM",placeholder:"ฝันสูงสุดของชีวิตคือ..."},
+  {label:"🎯 VISION (1-3 ปี)",placeholder:"ภาพชีวิตที่ต้องการใน 3 ปีข้างหน้า..."},
+  {label:"📋 STRATEGY",placeholder:"กลยุทธ์หลักเพื่อไปถึงเป้าหมาย..."},
+  {label:"💡 KEY CONCEPTS",placeholder:"แนวคิดและค่านิยามที่จะยึดถือ..."},
+  {label:"📅 TIMELINE",placeholder:"หมายกำหนดการสำคัญ..."},
+  {label:"✅ ACTION PLAN",placeholder:"สิ่งที่จะทำในสัปดาห์นี้..."},
+  {label:"📊 KPI",placeholder:"ตัวชี้วัดความสำเร็จที่วัดได้..."}
+];
+
+const VISION_LABELS = ["💼 การงาน","💰 การเงิน","❤️ ความรัก","👨‍👩‍👧 ครอบครัว","🏋️ สุขภาพ","🌍 การเดินทาง","📚 การเรียนรู้","🏠 บ้าน","🌟 ตัวตน"];
+
+// ══ STATE ══
+let currentUser = null;
+let isGuest = false;
+let authMode = 'login';
+let cardIndex = 0;
+let shuffledCards = [...AURA_CARDS];
+let wheelSpinning = false;
+let tarotRevealed = {};
+let guestToolUses = 0;
+const MAX_GUEST_TOOL_USES = 1;
+
+// ══ PARTICLES ══
+function initParticles() {
+  const cont = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 15) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    cont.appendChild(p);
+  }
+}
+
+// ══ AUTH ══
+function openModal(mode) {
+  authMode = mode;
+  document.getElementById('modal-auth').classList.add('open');
+  if (mode === 'register') {
+    document.getElementById('modal-title-text').textContent = 'ยินดีต้อนรับสู่ EDEN';
+    document.getElementById('modal-sub-text').textContent = 'สร้างพื้นที่ศักดิ์สิทธิ์ของคุณ';
+    document.getElementById('auth-name-group').style.display = 'block';
+    document.getElementById('auth-btn').textContent = 'สร้างบัญชี';
+    document.getElementById('auth-switch-btn').textContent = 'มีบัญชีแล้ว? เข้าสู่ระบบ';
+  } else {
+    document.getElementById('modal-title-text').textContent = 'ยินดีต้อนรับกลับมา';
+    document.getElementById('modal-sub-text').textContent = 'เข้าสู่ดินแดนของคุณ';
+    document.getElementById('auth-name-group').style.display = 'none';
+    document.getElementById('auth-btn').textContent = 'เข้าสู่ระบบ';
+    document.getElementById('auth-switch-btn').textContent = 'ยังไม่มีบัญชี? สมัครสมาชิกฟรี';
+  }
+}
+function closeModal() { document.getElementById('modal-auth').classList.remove('open'); }
+function switchAuthMode() { openModal(authMode === 'login' ? 'register' : 'login'); }
+function socialLogin(provider) {
+  currentUser = { name: 'Eden Member', plan: 'free', provider };
+  isGuest = false;
+  closeModal();
+  enterApp();
+  showToast('✦ ยินดีต้อนรับสู่ EDEN ✦');
+}
+function doAuth() {
+  const email = document.getElementById('auth-email').value;
+  if (!email) { showToast('กรุณากรอก Email'); return; }
+  const name = document.getElementById('auth-name').value || email.split('@')[0];
+  currentUser = { name, email, plan: 'free' };
+  isGuest = false;
+  closeModal();
+  enterApp();
+  showToast(authMode === 'register' ? '✦ สร้างบัญชีสำเร็จ ยินดีต้อนรับ ✦' : '✦ ยินดีต้อนรับกลับมา ✦');
+}
+function enterAsGuest() {
+  isGuest = true;
+  currentUser = { name: 'Guest', plan: 'guest' };
+  enterApp();
+}
+function enterApp() {
+  document.getElementById('page-landing').classList.remove('active');
+  document.getElementById('page-app').classList.add('active');
+  document.getElementById('user-badge').textContent = isGuest ? 'GUEST' : (currentUser.plan === 'free' ? 'FREE' : currentUser.plan.toUpperCase());
+  if (isGuest) {
+    document.getElementById('reboost-free-notice').style.display = 'block';
+    switchRoom('retreat');
+  }
+  initAllContent();
+}
+function logout() {
+  currentUser = null; isGuest = false;
+  document.getElementById('page-app').classList.remove('active');
+  document.getElementById('page-landing').classList.add('active');
+}
+
+// ══ NAVIGATION ══
+function switchRoom(room) {
+  if (isGuest && room !== 'retreat' && room !== 'living' && room !== 'shop') {
+    showToast('✦ กรุณาลงทะเบียนเพื่อเข้าห้องนี้ ✦');
+    openModal('register'); return;
+  }
+  document.querySelectorAll('.room-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.room-content').forEach(r => r.classList.remove('active'));
+  const tabs = document.querySelectorAll('.room-tab');
+  const rooms = ['living','retreat','reboost','rebirth','club','consult','shop'];
+  const idx = rooms.indexOf(room);
+  if (tabs[idx]) tabs[idx].classList.add('active');
+  const el = document.getElementById('room-'+room);
+  if (el) el.classList.add('active');
+}
+
+// ══ CONTENT INIT ══
+function initAllContent() {
+  initRetreat();
+  initReboostArticles();
+  initConsultants();
+  initShop();
+  initVisionBoard();
+  initPlanSteps();
+  initTarot();
+  drawWheel();
+}
+
+function initRetreat() {
+  const cont = document.getElementById('retreat-topics');
+  if (!cont || cont.children.length) return;
+  RETREAT_TOPICS.forEach((t, i) => {
+    const el = document.createElement('div');
+    el.className = 'topic-card';
+    el.innerHTML = `<div class="topic-num">✦ ${String(i+1).padStart(2,'0')}</div>
+      <div class="topic-title">${t.title}</div>
+      <p class="topic-desc">${t.desc}</p>
+      <div class="video-placeholder"><span>▶</span><p>VIDEO PLACEHOLDER</p></div>`;
+    cont.appendChild(el);
+  });
+}
+
+function initReboostArticles() {
+  const cont = document.getElementById('reboost-articles');
+  if (!cont || cont.children.length) return;
+  REBOOST_ARTICLES.forEach((a, i) => {
+    const el = document.createElement('div');
+    el.className = 'article-card';
+    el.innerHTML = `<div class="article-num">✦ บทที่ ${i+1}</div>
+      <div class="article-title">${a.title}</div>
+      <p class="article-preview">${a.preview}</p>
+      <div class="article-body"><p>${a.body.replace(/\n\n/g,'</p><p style="margin-top:0.8rem">')}</p>
+      <div class="article-passion">${a.passion}</div></div>`;
+    el.onclick = () => el.classList.toggle('open');
+    cont.appendChild(el);
+  });
+}
+
+function initConsultants() {
+  const cont = document.getElementById('consultantsGrid');
+  if (!cont || cont.children.length) return;
+  CONSULTANTS.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'consultant-card';
+    el.innerHTML = `<div class="consultant-avatar">${c.emoji}</div>
+      <div class="consultant-name">${c.name}</div>
+      <div class="consultant-specialty">${c.specialty}</div>
+      <p class="consultant-desc">${c.desc}</p>
+      <div class="consultant-price">฿300 / 30 นาที</div>
+      <button class="btn-ghost" style="margin-top:0.8rem;width:100%;font-size:0.68rem;" onclick="selectConsultant('${c.name}')">จองคิว</button>`;
+    cont.appendChild(el);
+  });
+}
+
+function selectConsultant(name) {
+  document.getElementById('selectConsultant').value = CONSULTANTS.find(c=>c.name===name)?.name + ' — ' + CONSULTANTS.find(c=>c.name===name)?.specialty || name;
+  document.querySelector('.booking-form').scrollIntoView({behavior:'smooth'});
+}
+
+function initShop() {
+  const cont = document.getElementById('shopGrid');
+  if (!cont || cont.children.length) return;
+  SHOP_PRODUCTS.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'product-card';
+    el.innerHTML = `<div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-price">${p.price}</div>
+        <button class="btn-ghost" style="margin-top:0.8rem;width:100%;font-size:0.68rem;" onclick="addToCart('${p.name}')">เพิ่มในตะกร้า</button>
+      </div>`;
+    cont.appendChild(el);
+  });
+}
+
+function initVisionBoard() {
+  const cont = document.getElementById('visionBoard');
+  if (!cont || cont.children.length) return;
+  VISION_LABELS.forEach(label => {
+    const cell = document.createElement('div');
+    cell.className = 'vision-cell';
+    cell.innerHTML = `<div class="vision-cell-label">${label}</div>
+      <div class="vision-cell-text" contenteditable="true" style="outline:none;min-width:60px;" placeholder="ความฝัน...">คลิกเพื่อเพิ่ม...</div>`;
+    cell.addEventListener('click', () => cell.classList.add('filled'));
+    cont.appendChild(cell);
+  });
+}
+
+function initPlanSteps() {
+  const cont = document.getElementById('planSteps');
+  if (!cont || cont.children.length) return;
+  PLAN_STEPS.forEach((s, i) => {
+    const step = document.createElement('div');
+    step.className = 'timeline-step';
+    step.innerHTML = `<div class="step-dot">${i+1}</div>
+      <div class="step-content">
+        <div class="step-label">${s.label}</div>
+        <textarea class="step-input" rows="2" placeholder="${s.placeholder}"></textarea>
+      </div>`;
+    cont.appendChild(step);
+  });
+}
+
+function initTarot() {
+  const cont = document.getElementById('tarotPositions');
+  if (!cont || cont.children.length) return;
+  TAROT_POSITIONS.forEach((pos, i) => {
+    const el = document.createElement('div');
+    el.className = 'tarot-pos';
+    el.id = 'tarot-pos-' + i;
+    el.innerHTML = `<div class="tarot-pos-label">${pos.label}</div>
+      <div class="tarot-pos-glyph">✦</div>
+      <div class="tarot-pos-word">แตะเพื่อเปิด</div>`;
+    el.onclick = () => revealTarotPos(i, pos.label);
+    cont.appendChild(el);
+  });
+}
+
+// ══ CARD TOOL ══
+function shuffleAllCards() {
+  shuffledCards = [...AURA_CARDS].sort(() => Math.random() - 0.5);
+  cardIndex = 0;
+  drawCard();
+}
+function drawCard() {
+  if (!canUseTools()) return;
+  const card = shuffledCards[cardIndex % shuffledCards.length];
+  cardIndex++;
+  document.getElementById('cardGlyph').textContent = card.glyph;
+  document.getElementById('cardWord').textContent = card.word;
+  document.getElementById('cardSub').textContent = card.sub;
+  const meaning = document.getElementById('card-meaning');
+  meaning.innerHTML = `<p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--champagne-dark);font-size:0.95rem;line-height:1.7;">"${card.meaning}"</p>`;
+  document.getElementById('auraCard').style.transform = 'rotateY(360deg)';
+  setTimeout(() => document.getElementById('auraCard').style.transform = '', 600);
+}
+
+// ══ WHEEL TOOL ══
+function drawWheel() {
+  const canvas = document.getElementById('spinWheel');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const words = WHEEL_WORDS.slice(0, 12);
+  const slice = (2 * Math.PI) / words.length;
+  const colors = ['#2D1B10','#3D2314','#2A1A0E','#381E12','#241508','#321A0C'];
+  words.forEach((w, i) => {
+    ctx.beginPath();
+    ctx.moveTo(140, 140);
+    ctx.arc(140, 140, 130, slice * i, slice * (i + 1));
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(201,149,107,0.4)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(140, 140);
+    ctx.rotate(slice * i + slice / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#E8C99A';
+    ctx.font = '11px Cinzel, serif';
+    ctx.fillText(w, 120, 4);
+    ctx.restore();
+  });
+  ctx.beginPath();
+  ctx.arc(140, 140, 20, 0, 2 * Math.PI);
+  ctx.fillStyle = '#C9956B';
+  ctx.fill();
+}
+
+function spinWheel() {
+  if (wheelSpinning) return;
+  if (!canUseTools()) return;
+  wheelSpinning = true;
+  const canvas = document.getElementById('spinWheel');
+  let deg = 0;
+  const total = 1440 + Math.random() * 720;
+  const dur = 3000;
+  const start = performance.now();
+  function animate(now) {
+    const t = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    deg = ease * total;
+    canvas.style.transform = `rotate(${deg}deg)`;
+    if (t < 1) { requestAnimationFrame(animate); }
+    else {
+      wheelSpinning = false;
+      const words = WHEEL_WORDS.slice(0, 12);
+      const slice = 360 / words.length;
+      const finalDeg = deg % 360;
+      const idx = Math.floor(((360 - finalDeg + slice / 2) % 360) / slice);
+      const word = words[idx % words.length];
+      document.getElementById('wheelResult').textContent = '✦ ' + word + ' ✦';
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ══ CHARM TOOL ══
+function generateCharm() {
+  if (!canUseTools()) return;
+  const card = AURA_CARDS[Math.floor(Math.random() * AURA_CARDS.length)];
+  const wheel = WHEEL_WORDS[Math.floor(Math.random() * WHEEL_WORDS.length)];
+  const crystal = CHARM_CRYSTALS[Math.floor(Math.random() * CHARM_CRYSTALS.length)];
+  const jewelry = CHARM_JEWELRY[Math.floor(Math.random() * CHARM_JEWELRY.length)];
+  document.getElementById('charmCard').textContent = card.glyph + ' ' + card.word;
+  document.getElementById('charmWheel').textContent = '✦ ' + wheel;
+  document.getElementById('charmItem').textContent = jewelry;
+  document.getElementById('charmMessage').textContent =
+    `วันนี้พลังของ "${card.word}" ผสานกับความ "${wheel}" ส่งสัญญาณให้คุณพก ${crystal} ไว้ใกล้ตัว และเลือก ${jewelry} เพื่อเสริมพลังงาน`;
+}
+
+// ══ TAROT TOOL ══
+function revealTarotPos(idx, label) {
+  const card = AURA_CARDS[Math.floor(Math.random() * AURA_CARDS.length)];
+  tarotRevealed[idx] = card;
+  const el = document.getElementById('tarot-pos-' + idx);
+  el.classList.add('revealed');
+  el.innerHTML = `<div class="tarot-pos-label">${label}</div>
+    <div class="tarot-pos-glyph">${card.glyph}</div>
+    <div class="tarot-pos-word">${card.word}</div>`;
+}
+
+function revealTarotSummary() {
+  const revealed = Object.values(tarotRevealed);
+  if (revealed.length < 3) { showToast('กรุณาเปิดการ์ดอย่างน้อย 3 ตำแหน่ง'); return; }
+  const words = revealed.map(c => c.word).join(', ');
+  const summary = document.getElementById('tarotSummary');
+  document.getElementById('tarotSummaryText').textContent =
+    `✦ บทสรุปแห่งพลังงานวันนี้ ✦\n\nพลังงานที่โอบล้อมคุณในวันนี้คือ ${words} สิ่งเหล่านี้ชี้ทางให้คุณเปิดรับการเปลี่ยนแปลง ไว้วางใจในสัญชาตญาณ และก้าวเดินด้วยหัวใจที่เต็ม จงจำไว้ว่าคุณมีทุกอย่างที่ต้องการอยู่ภายในตัวแล้ว ✦`;
+  summary.classList.add('show');
+}
+
+function resetTarot() {
+  tarotRevealed = {};
+  document.getElementById('tarotSummary').classList.remove('show');
+  const cont = document.getElementById('tarotPositions');
+  cont.innerHTML = '';
+  initTarot();
+}
+
+// ══ TOOL SWITCHING ══
+function switchTool(tool) {
+  document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tool-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.tool-tab[onclick="switchTool('${tool}')"]`).classList.add('active');
+  document.getElementById('tool-' + tool).classList.add('active');
+}
+function switchPlanner(plan) {
+  document.querySelectorAll('.planner-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.planner-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.planner-tab[onclick="switchPlanner('${plan}')"]`).classList.add('active');
+  document.getElementById('planner-' + plan).classList.add('active');
+}
+
+// ══ GUARDS ══
+function canUseTools() {
+  if (!isGuest) return true;
+  if (guestToolUses >= MAX_GUEST_TOOL_USES) {
+    showToast('✦ ใช้ครบ 1 ครั้งแล้ว — ลงทะเบียนฟรีเพื่อใช้ต่อ ✦');
+    openModal('register');
+    return false;
+  }
+  guestToolUses++;
+  return true;
+}
+
+// ══ MISC ══
+function bookConsult() { showToast('✦ บันทึกคิวสำเร็จ เราจะส่ง confirmation ให้ทาง Email ✦'); }
+function addToCart(name) { showToast('✦ เพิ่ม ' + name + ' ในตะกร้าแล้ว ✦'); }
+function selectPlan(plan) { showToast('✦ กำลังนำคุณไปสู่หน้าชำระเงิน ✦'); }
+function saveJournal() { showToast('✦ บันทึก Journal สำเร็จ ✦'); }
+function clearJournal() { document.querySelector('#planner-journal textarea').value = ''; }
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ══ INIT ══
+initParticles();
+</script>
+</body>
+</html>
